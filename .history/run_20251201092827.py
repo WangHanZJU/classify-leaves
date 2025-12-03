@@ -1,0 +1,139 @@
+import os
+import yaml
+import argparse
+import pandas as pd
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+from sklearn.preprocessing import LabelEncoder
+from torch.optim.lr_scheduler import ExponentialLR
+import numpy as np
+
+from src.dataset import LeaveDataset, get_transforms
+from src.model import LeafClassifier
+from src.trainer import Trainer, predict_with_voting
+from src.utils import seed_everything
+
+def load_config(config_path):
+    with open(config_path, 'r') as f:
+        return yaml.safe_load(f)
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Leaf Classification Training")
+    parser.add_argument('--config', type=str, default='egs/baseline.yaml', help='Path to the config file')
+    return parser.parse_args()
+
+def main():
+    # Parse args
+    args = parse_args()
+    
+    # Load config
+    config = load_config(args.config)
+    
+    # Set seed
+    seed_everything(config['experiment']['seed'])
+    
+    # Device
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}")
+    
+    # Load Data
+    train_df = pd.read_csv(config['data']['train_csv'])
+    test_df = pd.read_csv(config['data']['test_csv'])
+    
+    # Label Encoding
+    label_encoder = LabelEncoder()
+    train_df['label'] = label_encoder.fit_transform(train_df['label'])
+    np.save("label_encoder.npy", label_encoder.classes_)
+    print(f"Encoded {len(label_encoder.classes_)} classes.")
+    
+    # Transforms
+    img_size = config['data'].get('img_size', 320)
+    train_transform, test_transform = get_transforms(img_size=img_size)
+    
+    # Datasets & Dataloaders
+    train_dataset = LeaveDataset(
+        train_df, 
+        root_dir=config['data']['image_root'], 
+        transform=train_transform
+    )
+    
+    train_loader = DataLoader(
+        train_dataset, 
+        batch_size=config['data']['batch_size'], 
+        shuffle=True, 
+        num_workers=config['data']['num_workers']
+    )
+    
+    # Model
+    model = LeafClassifier(num_classes=len(label_encoder.classes_), img_size=img_size)
+    model = model.to(device)
+    
+    if torch.cuda.device_count() > 1:
+        print(f"Using {torch.cuda.device_count()} GPUs")
+        model = nn.DataParallel(model)
+        
+    # Optimizer & Scheduler
+    optimizer = torch.optim.Adam(
+        model.parameters(), 
+        lr=config['training']['learning_rate'],
+        weight_decay=config['training']['weight_decay']
+    )
+    scheduler = ExponentialLR(optimizer, gamma=config['training']['scheduler_gamma'])
+    criterion = nn.CrossEntropyLoss()
+    
+    # Trainer
+    trainer = Trainer(
+        model=model,
+        criterion=criterion,
+        optimizer=optimizer,
+        scheduler=scheduler,
+        device=device,
+        num_epochs=config['experiment']['num_epochs'],
+        output_dir=config['experiment']['model_dir']
+    )
+    
+    # Train
+    trainer.train(train_loader)
+    
+    # Inference
+    print("Starting Inference...")
+    test_dataset = LeaveDataset(
+        test_df, 
+        root_dir=config['data']['image_root'], 
+        transform=test_transform, 
+        test=True
+    )
+    test_loader = DataLoader(
+        test_dataset, 
+        batch_size=config['data']['batch_size'], 
+        shuffle=False, 
+        num_workers=config['data']['num_workers']
+    )
+    
+    # Load best model for inference
+    best_model_path = os.path.join(config['experiment']['model_dir'], 'best_model.pth')
+    if os.path.exists(best_model_path):
+        state_dict = torch.load(best_model_path)
+        # Handle DataParallel loading
+        if isinstance(model, nn.DataParallel):
+            model.module.load_state_dict(state_dict)
+        else:
+            model.load_state_dict(state_dict)
+        print("Loaded best model for inference.")
+        
+    predictions = predict_with_voting(model, test_loader, device, label_encoder.classes_)
+    
+    # Save submission
+    submission = pd.read_csv(config['data']['test_csv'])
+    submission['label'] = predictions
+    
+    output_path = os.path.join(config['experiment']['output_dir'], "submission.csv")
+    if not os.path.exists(config['experiment']['output_dir']):
+        os.makedirs(config['experiment']['output_dir'])
+        
+    submission.to_csv(output_path, index=False)
+    print(f"Submission saved to {output_path}")
+
+if __name__ == "__main__":
+    main()

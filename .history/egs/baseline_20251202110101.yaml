@@ -1,0 +1,25 @@
+experiment:
+  seed: 3407
+  num_epochs: 30
+  output_dir: "output"
+  model_dir: "models"
+
+data:
+  train_csv: "input/train.csv"
+  test_csv: "input/test.csv"
+  image_root: "."  # Assuming images are relative to project root or absolute paths in CSV
+  img_size: 320
+  num_workers: 8
+  batch_size: 40
+  num_classes: 177
+
+model:
+  name: "LeafClassifier"
+  use_resnext: true
+  use_vit: true
+  use_densenet: true
+
+training:
+  learning_rate: 0.0004
+  weight_decay: 0.0
+  scheduler_gamma: 0.95

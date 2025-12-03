@@ -1,0 +1,75 @@
+experiment:
+  name: ablation_resnext
+  seed: 1234
+  task: train
+  run_dir: runs/ablation_resnext
+  use_data_parallel: false
+
+data:
+  root: .
+  train_csv: input/train.csv
+  val_csv: input/train.csv
+  test_csv: input/test.csv
+  image_column: image
+  label_column: label
+  label_encoder_path: label_encoder.npy
+  num_workers: 8
+  batch_size:
+    train: 40
+    eval: 40
+
+transforms:
+  train:
+    resize: [320, 320]
+    horizontal_flip: 0.5
+    vertical_flip: 0.5
+    rotate:
+      limit: 90
+      p: 0.5
+    random_brightness_contrast: {}
+    shift_scale_rotate:
+      shift_limit: 0.1
+      scale_limit: 0.1
+      rotate_limit: 0
+      p: 0.5
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+    to_tensor: true
+  val:
+    resize: [320, 320]
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+model:
+  fusion: mean
+  modules:
+    resnext50_32x4d:
+      enabled: true
+      timm_name: resnext50_32x4d
+      pretrained: true
+    densenet121:
+      enabled: false
+      timm_name: densenet121
+      pretrained: true
+    vit_base_patch16_224:
+      enabled: false
+      timm_name: vit_base_patch16_224
+      pretrained: true
+      img_size: 320
+
+optimization:
+  epochs: 15
+  branch_loss_weight: 0.0
+  early_stopping:
+    patience: 2
+    min_delta: 0.001
+  optimizer:
+    name: adamw
+    lr: 0.0005
+    weight_decay: 0.01
+  scheduler:
+    name: cosine
+    t0: 10
+    t_mult: 1

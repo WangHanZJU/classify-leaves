@@ -1,0 +1,82 @@
+experiment:
+  name: baseline
+  seed: 3407
+  task: train_infer
+  run_dir: runs/baseline
+  use_data_parallel: true
+
+data:
+  root: .
+  train_csv: input/train.csv
+  val_csv: input/train.csv
+  test_csv: input/test.csv
+  image_column: image
+  label_column: label
+  label_encoder_path: label_encoder.npy
+  num_workers: 8
+  batch_size:
+    train: 80
+    eval: 80
+
+transforms:
+  train:
+    resize: [320, 320]
+    horizontal_flip: 0.5
+    vertical_flip: 0.5
+    rotate:
+      limit: 180
+      p: 0.7
+    random_brightness_contrast: {}
+    shift_scale_rotate:
+      shift_limit: 0.2
+      scale_limit: 0.1
+      rotate_limit: 0
+      p: 0.5
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+    to_tensor: true
+  val:
+    resize: [320, 320]
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+  test:
+    resize: [320, 320]
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+model:
+  fusion: mean
+  modules:
+    resnext50_32x4d:
+      enabled: true
+      timm_name: resnext50_32x4d
+      pretrained: true
+      drop_rate: 0.0
+    densenet121:
+      enabled: true
+      timm_name: densenet121
+      pretrained: true
+    vit_base_patch16_224:
+      enabled: true
+      timm_name: vit_base_patch16_224
+      pretrained: true
+
+optimization:
+  epochs: 30
+  branch_loss_weight: 0.1
+  early_stopping:
+    patience: 3
+    min_delta: 0.002
+  optimizer:
+    name: adam
+    lr: 0.0008
+    weight_decay: 0.0
+  scheduler:
+    name: exponential
+    gamma: 0.95
+
+inference:
+  submission_name: predictions/baseline.csv

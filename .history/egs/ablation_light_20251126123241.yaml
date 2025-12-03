@@ -1,0 +1,64 @@
+# Example configuration for ablation studies: weaker augmentations, single backbone
+paths:
+  train_csv: /home2/zhangyu/wh/project/input/train.csv
+  test_csv: /home2/zhangyu/wh/project/input/test.csv
+  image_root: /home2/zhangyu/wh/project
+  label_encoder: /home2/zhangyu/wh/project/label_encoder.npy
+  model_dir: /home2/zhangyu/wh/project/models
+  submission_dir: /home2/zhangyu/wh/project/output
+
+training:
+  seed: 123
+  use_cuda: true
+  use_data_parallel: false
+  epochs: 15
+  batch_size: 64
+  num_workers: 4
+  n_splits: 3
+  learning_rates: [0.0008]
+  label_column: label
+  image_column: image
+  label_smoothing: 0.0
+  branch_loss_reduction: mean
+  weight_decay: 0.0
+  scheduler:
+    type: step
+    step_size: 5
+    gamma: 0.5
+  use_amp: false
+
+augmentation:
+  size: 320
+  horizontal_flip:
+    enabled: false
+  vertical_flip:
+    enabled: false
+  rotate:
+    enabled: false
+  shift_scale_rotate:
+    enabled: false
+  random_brightness_contrast:
+    enabled: false
+  coarse_dropout:
+    enabled: false
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+model:
+  aggregation: mean
+  resnext:
+    enabled: false
+  densenet:
+    enabled: true
+    pretrained: false
+  vit:
+    enabled: false
+
+inference:
+  use_cuda: true
+  batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  generate_submission: false
+  tta:
+    enabled: false

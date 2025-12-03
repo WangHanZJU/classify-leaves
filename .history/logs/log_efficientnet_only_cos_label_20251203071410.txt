@@ -1,0 +1,14 @@
+/home2/zhangyu/anaconda3/envs/csf/lib/python3.8/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+Overriding learning rate to 0.0004
+Using device: cuda
+Encoded 177 classes.
+Using 4 GPUs
+Traceback (most recent call last):
+  File "run.py", line 186, in <module>
+    main()
+  File "run.py", line 105, in main
+    optimizer = torch.optim.Adam(
+  File "/home2/zhangyu/anaconda3/envs/csf/lib/python3.8/site-packages/torch/optim/adam.py", line 38, in __init__
+    if not 0.0 <= weight_decay:
+TypeError: '<=' not supported between instances of 'float' and 'str'

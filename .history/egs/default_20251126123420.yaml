@@ -1,0 +1,86 @@
+paths:
+  train_csv: /home/zhangyu/wh/project/input/train.csv
+  test_csv: /home/zhangyu/wh/project/input/test.csv
+  image_root: /home/zhangyu/wh/project/images
+  label_encoder: /home/zhangyu/wh/project/models/label_encoder.npy
+  model_dir: /home/zhangyu/wh/project/models
+  submission_dir: /home/zhangyu/wh/project/output
+
+training:
+  seed: 42
+  use_cuda: true
+  use_data_parallel: true
+  epochs: 30
+  batch_size: 80
+  num_workers: 8
+  pin_memory: true
+  n_splits: 5
+  num_repeats: 1
+  learning_rates: [0.0006, 0.0008, 0.001]
+  label_column: label
+  image_column: image
+  label_smoothing: 0.1
+  branch_loss_reduction: sum
+  weight_decay: 0.0001
+  scheduler:
+    type: cosine
+    T_max: 10
+  use_amp: true
+
+augmentation:
+  size: 320
+  horizontal_flip:
+    enabled: true
+    p: 0.5
+  vertical_flip:
+    enabled: true
+    p: 0.5
+  rotate:
+    enabled: true
+    limit: 15
+    p: 0.5
+  shift_scale_rotate:
+    enabled: true
+    shift_limit: 0.0
+    scale_limit: 0.1
+    rotate_limit: 0
+    p: 0.5
+  random_brightness_contrast:
+    enabled: true
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    p: 0.5
+  coarse_dropout:
+    enabled: true
+    max_holes: 8
+    max_height: 32
+    max_width: 32
+    p: 0.5
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+model:
+  aggregation: mean
+  resnext:
+    enabled: true
+    pretrained: true
+  densenet:
+    enabled: true
+    pretrained: true
+  vit:
+    enabled: true
+    name: vit_base_patch16_224
+    img_size: 320
+    pretrained: true
+
+inference:
+  use_cuda: true
+  batch_size: 80
+  num_workers: 8
+  pin_memory: true
+  generate_submission: true
+  tta:
+    enabled: true
+    times: 5
+    horizontal_flip: true
+    vertical_flip: false
