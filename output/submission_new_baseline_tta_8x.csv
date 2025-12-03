@@ -401,10 +401,10 @@ images/18751.jpg,aesculus_pavi
 images/18752.jpg,tilia_cordata
 images/18753.jpg,ficus_carica
 images/18754.jpg,cercis_canadensis
-images/18755.jpg,magnolia_stellata
+images/18755.jpg,magnolia_tripetala
 images/18756.jpg,ulmus_pumila
 images/18757.jpg,aesculus_pavi
-images/18758.jpg,pinus_echinata
+images/18758.jpg,pinus_densiflora
 images/18759.jpg,abies_nordmanniana
 images/18760.jpg,pinus_flexilis
 images/18761.jpg,juniperus_virginiana
@@ -998,7 +998,7 @@ images/19348.jpg,magnolia_stellata
 images/19349.jpg,cladrastis_lutea
 images/19350.jpg,prunus_yedoensis
 images/19351.jpg,cornus_mas
-images/19352.jpg,pseudolarix_amabilis
+images/19352.jpg,larix_decidua
 images/19353.jpg,pyrus_calleryana
 images/19354.jpg,abies_nordmanniana
 images/19355.jpg,liquidambar_styraciflua
@@ -1090,7 +1090,7 @@ images/19440.jpg,malus_baccata
 images/19441.jpg,crataegus_pruinosa
 images/19442.jpg,catalpa_speciosa
 images/19443.jpg,liriodendron_tulipifera
-images/19444.jpg,catalpa_bignonioides
+images/19444.jpg,maclura_pomifera
 images/19445.jpg,liquidambar_styraciflua
 images/19446.jpg,ulmus_parvifolia
 images/19447.jpg,pinus_taeda
@@ -1515,7 +1515,7 @@ images/19865.jpg,tilia_europaea
 images/19866.jpg,aesculus_flava
 images/19867.jpg,liquidambar_styraciflua
 images/19868.jpg,broussonettia_papyrifera
-images/19869.jpg,magnolia_denudata
+images/19869.jpg,cornus_florida
 images/19870.jpg,castanea_dentata
 images/19871.jpg,amelanchier_arborea
 images/19872.jpg,sassafras_albidum
@@ -1538,7 +1538,7 @@ images/19888.jpg,acer_saccharinum
 images/19889.jpg,malus_baccata
 images/19890.jpg,quercus_macrocarpa
 images/19891.jpg,malus_pumila
-images/19892.jpg,cedrus_atlantica
+images/19892.jpg,cedrus_deodara
 images/19893.jpg,pinus_rigida
 images/19894.jpg,eucommia_ulmoides
 images/19895.jpg,halesia_tetraptera
@@ -2703,7 +2703,7 @@ images/21053.jpg,magnolia_denudata
 images/21054.jpg,pinus_flexilis
 images/21055.jpg,ptelea_trifoliata
 images/21056.jpg,quercus_michauxii
-images/21057.jpg,pseudolarix_amabilis
+images/21057.jpg,cedrus_deodara
 images/21058.jpg,aesculus_pavi
 images/21059.jpg,quercus_coccinea
 images/21060.jpg,quercus_virginiana
@@ -3545,7 +3545,7 @@ images/21895.jpg,picea_abies
 images/21896.jpg,quercus_robur
 images/21897.jpg,broussonettia_papyrifera
 images/21898.jpg,crataegus_laevigata
-images/21899.jpg,quercus_muehlenbergii
+images/21899.jpg,prunus_sargentii
 images/21900.jpg,pinus_flexilis
 images/21901.jpg,platanus_occidentalis
 images/21902.jpg,cryptomeria_japonica
@@ -3618,7 +3618,7 @@ images/21968.jpg,diospyros_virginiana
 images/21969.jpg,carya_cordiformis
 images/21970.jpg,nyssa_sylvatica
 images/21971.jpg,amelanchier_arborea
-images/21972.jpg,celtis_occidentalis
+images/21972.jpg,prunus_serotina
 images/21973.jpg,pinus_thunbergii
 images/21974.jpg,salix_babylonica
 images/21975.jpg,quercus_nigra
@@ -3632,7 +3632,7 @@ images/21982.jpg,tilia_americana
 images/21983.jpg,chionanthus_retusus
 images/21984.jpg,quercus_macrocarpa
 images/21985.jpg,tilia_cordata
-images/21986.jpg,pinus_flexilis
+images/21986.jpg,pinus_densiflora
 images/21987.jpg,populus_deltoides
 images/21988.jpg,quercus_virginiana
 images/21989.jpg,styrax_japonica
@@ -4642,7 +4642,7 @@ images/22992.jpg,pinus_densiflora
 images/22993.jpg,halesia_tetraptera
 images/22994.jpg,malus_coronaria
 images/22995.jpg,prunus_serotina
-images/22996.jpg,pseudolarix_amabilis
+images/22996.jpg,cedrus_deodara
 images/22997.jpg,cornus_florida
 images/22998.jpg,tilia_cordata
 images/22999.jpg,quercus_shumardii
@@ -5431,7 +5431,7 @@ images/23781.jpg,picea_abies
 images/23782.jpg,paulownia_tomentosa
 images/23783.jpg,quercus_alba
 images/23784.jpg,betula_lenta
-images/23785.jpg,aesculus_flava
+images/23785.jpg,aesculus_pavi
 images/23786.jpg,pinus_sylvestris
 images/23787.jpg,magnolia_tripetala
 images/23788.jpg,ilex_opaca
@@ -5724,7 +5724,7 @@ images/24074.jpg,ulmus_pumila
 images/24075.jpg,pinus_parviflora
 images/24076.jpg,betula_populifolia
 images/24077.jpg,pinus_thunbergii
-images/24078.jpg,magnolia_stellata
+images/24078.jpg,magnolia_tripetala
 images/24079.jpg,phellodendron_amurense
 images/24080.jpg,salix_matsudana
 images/24081.jpg,cornus_kousa
@@ -5742,7 +5742,7 @@ images/24092.jpg,ginkgo_biloba
 images/24093.jpg,betula_alleghaniensis
 images/24094.jpg,cornus_mas
 images/24095.jpg,prunus_serrulata
-images/24096.jpg,carya_tomentosa
+images/24096.jpg,carya_glabra
 images/24097.jpg,acer_pseudoplatanus
 images/24098.jpg,cedrus_atlantica
 images/24099.jpg,larix_decidua
@@ -6004,7 +6004,7 @@ images/24354.jpg,ulmus_americana
 images/24355.jpg,salix_nigra
 images/24356.jpg,quercus_velutina
 images/24357.jpg,acer_palmatum
-images/24358.jpg,chionanthus_virginicus
+images/24358.jpg,stewartia_pseudocamellia
 images/24359.jpg,nyssa_sylvatica
 images/24360.jpg,cornus_florida
 images/24361.jpg,quercus_acutissima
@@ -6284,7 +6284,7 @@ images/24634.jpg,pinus_wallichiana
 images/24635.jpg,acer_ginnala
 images/24636.jpg,picea_pungens
 images/24637.jpg,betula_jacqemontii
-images/24638.jpg,pinus_resinosa
+images/24638.jpg,pinus_pungens
 images/24639.jpg,metasequoia_glyptostroboides
 images/24640.jpg,abies_concolor
 images/24641.jpg,quercus_alba
@@ -6934,7 +6934,7 @@ images/25284.jpg,acer_pensylvanicum
 images/25285.jpg,picea_orientalis
 images/25286.jpg,prunus_serotina
 images/25287.jpg,prunus_virginiana
-images/25288.jpg,styrax_japonica
+images/25288.jpg,cornus_florida
 images/25289.jpg,populus_tremuloides
 images/25290.jpg,salix_matsudana
 images/25291.jpg,chionanthus_virginicus
@@ -7758,7 +7758,7 @@ images/26108.jpg,ailanthus_altissima
 images/26109.jpg,betula_nigra
 images/26110.jpg,carpinus_betulus
 images/26111.jpg,acer_griseum
-images/26112.jpg,magnolia_stellata
+images/26112.jpg,magnolia_tripetala
 images/26113.jpg,quercus_marilandica
 images/26114.jpg,acer_pensylvanicum
 images/26115.jpg,robinia_pseudo-acacia
@@ -8234,7 +8234,7 @@ images/26584.jpg,quercus_phellos
 images/26585.jpg,betula_jacqemontii
 images/26586.jpg,acer_pensylvanicum
 images/26587.jpg,pinus_nigra
-images/26588.jpg,malus_coronaria
+images/26588.jpg,amelanchier_canadensis
 images/26589.jpg,ginkgo_biloba
 images/26590.jpg,picea_orientalis
 images/26591.jpg,pinus_strobus
